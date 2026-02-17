@@ -15,4 +15,4 @@ const validateEmail = text => {
     return pattern.test(text)
 }
 
-module.exports = { validateEcmascriptText, validateDomainZone, validateEmail }
+export { validateEcmascriptText, validateDomainZone, validateEmail }
