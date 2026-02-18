@@ -1,18 +1,26 @@
-const validateEcmascriptText = (text) => {
-    const pattern = /^ *ecmascript([1-9]|1[0-6])?$/i
+const validateCreditCard = text => {
+    const pattern = /^[0-9]{8,16}$/i
     return pattern.test(text)
 }
 
-const validateDomainZone = text => {
-   // const pattern = /^[a-z0-9_.-]+\.(com|org|il)$/i // '\.' ekranirovanie to4ki
-   //  const pattern = /^(\w|[.-])*\.(com|org|il)$/i // toje samoe \w - cifri, bukvi ili _
-    const pattern = /^\w(\w|[.-])*\.(com|org|il)$/i
+const validateDateDDMMYYYY = text => {
+    const pattern = /^(0[1-9]|[1-2][0-9]|3[0-1])\.(0[1-9]|1[0-2])\.\d{3}[1-9]$/i
     return pattern.test(text)
 }
 
-const validateEmail = text => {
-    const pattern = /^\w(\w|-|\.)*@[a-z0-9](\w|-|\.)*\.[a-z]{2,6}$/i // {2,6} - ot 2 do 6 togo 4to ukazali sleva v []
+const validateDateYYYYMMDD = text => {
+    const pattern = /^\d{3}[1-9]-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$/i
     return pattern.test(text)
 }
 
-export { validateEcmascriptText, validateDomainZone, validateEmail }
+const validatePhoneNumber = text => {
+    const pattern = /^\+(0[1-9]|[1-9][0-9])\((0[1-9]|[1-9][0-9])\)\d{4}-\d{4}$/i
+    return pattern.test(text)
+}
+
+const validateNumberLessOrEqual255 = text => {
+    const pattern = /^[0-2][0-5]{2}$/i
+    return pattern.test(text)
+}
+
+export {validateCreditCard, validateDateDDMMYYYY, validateDateYYYYMMDD, validatePhoneNumber, validateNumberLessOrEqual255}
